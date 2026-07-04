@@ -1,0 +1,665 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>1 Mes, Mi Amor ❤️</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;600&display=swap" rel="stylesheet">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    body {
+      font-family: 'Inter', sans-serif;
+      background: #0a0a0f;
+      color: #fff;
+      overflow-x: hidden;
+    }
+
+    /* === FLOATING HEARTS === */
+    #hearts-container {
+      position: fixed; top: 0; left: 0;
+      width: 100%; height: 100%;
+      pointer-events: none; z-index: 0; overflow: hidden;
+    }
+    .heart {
+      position: absolute; bottom: -40px;
+      color: rgba(255, 77, 141, 0.3);
+      animation: floatUp linear infinite; user-select: none;
+    }
+    @keyframes floatUp {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 0; }
+      10% { opacity: 1; }
+      90% { opacity: 0.6; }
+      100% { transform: translateY(-110vh) rotate(720deg) scale(0.3); opacity: 0; }
+    }
+
+    /* === STARS === */
+    .star {
+      position: fixed;
+      width: 2px; height: 2px;
+      background: #fff; border-radius: 50%;
+      animation: twinkle infinite alternate; z-index: 0;
+    }
+    @keyframes twinkle {
+      0% { opacity: 0.2; }
+      100% { opacity: 1; }
+    }
+
+    /* === NAV === */
+    nav {
+      position: fixed; top: 0; width: 100%;
+      padding: 20px 40px;
+      display: flex; justify-content: space-between; align-items: center;
+      z-index: 100;
+      background: linear-gradient(180deg, rgba(10,10,15,0.9) 0%, transparent 100%);
+    }
+    .nav-logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 20px; color: #ff4d8d;
+    }
+    .nav-links { display: flex; gap: 30px; list-style: none; }
+    .nav-links a {
+      color: rgba(255,255,255,0.6);
+      text-decoration: none; font-size: 14px; font-weight: 300;
+      transition: color 0.3s;
+    }
+    .nav-links a:hover { color: #ff4d8d; }
+
+    /* === HERO === */
+    .hero {
+      position: relative; z-index: 1;
+      min-height: 100vh;
+      display: flex; flex-direction: column;
+      justify-content: center; align-items: center;
+      text-align: center; padding: 20px;
+    }
+    .hero-subtitle {
+      font-size: 14px; letter-spacing: 6px; text-transform: uppercase;
+      color: rgba(255,255,255,0.4); margin-bottom: 20px; font-weight: 300;
+    }
+    .hero-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(60px, 15vw, 140px); font-weight: 700;
+      background: linear-gradient(135deg, #ff4d8d, #ff9a76, #ffd56b);
+      -webkit-background-clip: text; -webkit-text-fill-color: transparent;
+      background-clip: text; line-height: 1; margin-bottom: 10px;
+      animation: fadeInDown 1.2s ease;
+    }
+    .hero-date {
+      font-size: 18px; color: rgba(255,255,255,0.5);
+      font-weight: 300; letter-spacing: 2px;
+    }
+    .hero-date span { color: #ff4d8d; font-weight: 600; }
+    .hero-btn {
+      margin-top: 50px;
+      padding: 16px 48px;
+      border: 1px solid rgba(255, 77, 141, 0.4);
+      background: transparent; color: #fff;
+      font-size: 14px; letter-spacing: 3px; text-transform: uppercase;
+      cursor: pointer; border-radius: 50px;
+      transition: all 0.4s; font-family: 'Inter', sans-serif;
+    }
+    .hero-btn:hover {
+      background: rgba(255, 77, 141, 0.15);
+      border-color: #ff4d8d;
+      box-shadow: 0 0 40px rgba(255, 77, 141, 0.2);
+      transform: translateY(-2px);
+    }
+    @keyframes fadeInDown {
+      from { opacity: 0; transform: translateY(-40px); }
+      to { opacity: 1; transform: translateY(0); }
+    }
+
+    /* === PHOTO SECTION === */
+    .photo-section {
+      position: relative; z-index: 1;
+      padding: 100px 20px;
+      max-width: 900px; margin: 0 auto;
+    }
+    .section-label {
+      font-size: 12px; letter-spacing: 4px; text-transform: uppercase;
+      color: rgba(255,255,255,0.25); margin-bottom: 12px; font-weight: 300;
+    }
+    .section-title {
+      font-family: 'Playfair Display', serif;
+      font-size: clamp(32px, 5vw, 56px); margin-bottom: 16px; line-height: 1.2;
+    }
+    .section-desc {
+      color: rgba(255,255,255,0.5);
+      font-size: 16px; font-weight: 300; line-height: 1.8;
+      max-width: 640px; margin-bottom: 60px;
+    }
+
+    .photo-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 16px;
+    }
+    .photo-card {
+      position: relative;
+      border-radius: 16px; overflow: hidden;
+      aspect-ratio: 1;
+      border: 1px solid rgba(255,255,255,0.06);
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.5s ease;
+      cursor: pointer;
+    }
+    .photo-card img {
+      width: 100%; height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: transform 0.5s cubic-bezier(0.34, 1.56, 0.64, 1), filter 0.4s ease;
+    }
+    .photo-card::after {
+      content: '💗';
+      position: absolute;
+      top: 50%; left: 50%;
+      transform: translate(-50%, -50%) scale(0);
+      font-size: 48px;
+      opacity: 0;
+      transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+      z-index: 2;
+      pointer-events: none;
+      filter: drop-shadow(0 0 20px rgba(255,77,141,0.6));
+    }
+    .photo-card:hover {
+      transform: scale(1.04);
+      box-shadow: 0 20px 60px rgba(255, 77, 141, 0.25), 0 0 40px rgba(255, 77, 141, 0.1);
+      border-color: rgba(255,77,141,0.2);
+    }
+    .photo-card:hover img {
+      transform: scale(1.12);
+      filter: brightness(0.7) saturate(1.1);
+    }
+    .photo-card:hover::after {
+      transform: translate(-50%, -50%) scale(1);
+      opacity: 1;
+    }
+    .photo-card.full {
+      grid-column: 1 / -1;
+      background: rgba(255,77,141,0.04);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+    .photo-card.full img {
+      object-fit: contain;
+      max-height: 80vh;
+    }
+    .photo-card.full::after {
+      content: '💕';
+    }
+
+    /* === PHOTO REVEAL === */
+    .photo-card.reveal {
+      opacity: 0;
+      transform: translateY(40px) scale(0.95);
+      transition: opacity 0.8s ease, transform 0.8s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .photo-card.reveal.visible {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+    }
+
+    /* === SONG SECTION === */
+    .song-section {
+      position: relative; z-index: 1;
+      padding: 80px 20px 120px;
+      max-width: 700px; margin: 0 auto;
+      text-align: center;
+    }
+    .song-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 24px; padding: 50px 40px;
+      backdrop-filter: blur(10px);
+    }
+    .song-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; margin-bottom: 8px; color: #ff4d8d;
+    }
+    .song-card .sub {
+      color: rgba(255,255,255,0.3);
+      font-size: 13px; letter-spacing: 2px; margin-bottom: 30px;
+    }
+    .song-card img {
+      max-width: 260px; width: 100%;
+      border-radius: 16px;
+      margin-bottom: 24px;
+      box-shadow: 0 10px 40px rgba(0,0,0,0.4);
+    }
+    .song-card p {
+      color: rgba(255,255,255,0.5);
+      font-size: 14px; font-weight: 300; line-height: 1.8;
+    }
+    .song-card .note {
+      display: inline-block;
+      margin-top: 20px;
+      padding: 10px 24px;
+      border: 1px solid rgba(255,77,141,0.3);
+      border-radius: 50px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+      background: rgba(255,77,141,0.05);
+    }
+
+    /* === DISTANCE SECTION === */
+    .distance-section {
+      position: relative; z-index: 1;
+      padding: 80px 20px;
+      max-width: 700px; margin: 0 auto;
+      text-align: center;
+    }
+    .distance-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 24px; padding: 60px 40px;
+      backdrop-filter: blur(10px);
+    }
+    .distance-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; margin-bottom: 16px;
+    }
+    .distance-card p {
+      color: rgba(255,255,255,0.5);
+      font-size: 15px; font-weight: 300; line-height: 2;
+      max-width: 500px; margin: 0 auto;
+    }
+    .distance-card .big-emoji {
+      font-size: 60px; margin-bottom: 20px;
+    }
+
+    /* === LETTER SECTION === */
+    .letter-section {
+      position: relative; z-index: 1;
+      padding: 80px 20px 120px;
+      max-width: 700px; margin: 0 auto;
+      text-align: center;
+    }
+    .letter-card {
+      background: linear-gradient(145deg, rgba(255,255,255,0.04), rgba(255,255,255,0.01));
+      border: 1px solid rgba(255,255,255,0.06);
+      border-radius: 24px; padding: 60px 40px;
+      backdrop-filter: blur(10px);
+    }
+    .letter-card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 28px; margin-bottom: 8px; color: #ff4d8d;
+    }
+    .letter-card .sub {
+      color: rgba(255,255,255,0.3);
+      font-size: 13px; letter-spacing: 2px; margin-bottom: 30px;
+    }
+    #typewriter {
+      font-size: 16px; font-weight: 300;
+      line-height: 2; color: rgba(255,255,255,0.7);
+      min-height: 200px; text-align: left;
+    }
+    #typewriter .cursor {
+      display: inline-block;
+      width: 2px; height: 1.2em;
+      background: #ff4d8d; margin-left: 2px;
+      animation: blink 0.8s infinite;
+      vertical-align: text-bottom;
+    }
+    @keyframes blink {
+      0%, 50% { opacity: 1; }
+      51%, 100% { opacity: 0; }
+    }
+
+    /* === SURPRISE === */
+    .surprise-section {
+      position: relative; z-index: 1;
+      text-align: center; padding-bottom: 100px;
+    }
+    .surprise-btn {
+      padding: 20px 60px;
+      background: linear-gradient(135deg, #ff4d8d, #ff9a76);
+      border: none; color: #fff;
+      font-size: 15px; letter-spacing: 2px; text-transform: uppercase;
+      border-radius: 50px; cursor: pointer;
+      transition: all 0.4s; font-family: 'Inter', sans-serif;
+      font-weight: 600;
+      box-shadow: 0 10px 40px rgba(255, 77, 141, 0.3);
+    }
+    .surprise-btn:hover {
+      transform: translateY(-3px) scale(1.02);
+      box-shadow: 0 20px 60px rgba(255, 77, 141, 0.4);
+    }
+    .surprise-btn:active { transform: translateY(0) scale(0.98); }
+
+    /* === CONFETTI === */
+    .confetti-piece {
+      position: fixed; z-index: 9999;
+      pointer-events: none;
+      animation: confettiFall linear forwards;
+    }
+    @keyframes confettiFall {
+      0% { transform: translateY(0) rotate(0deg) scale(1); opacity: 1; }
+      100% { transform: translateY(110vh) rotate(720deg) scale(0.3); opacity: 0; }
+    }
+
+    /* === FOOTER === */
+    footer {
+      position: relative; z-index: 1;
+      text-align: center; padding: 40px 20px;
+      color: rgba(255,255,255,0.15);
+      font-size: 12px; letter-spacing: 1px;
+    }
+
+    /* === RESPONSIVE === */
+    @media (max-width: 600px) {
+      nav { padding: 16px 20px; }
+      .nav-links { gap: 16px; }
+      .nav-links a { font-size: 12px; }
+      .photo-grid { gap: 10px; }
+      .song-card,
+      .distance-card,
+      .letter-card { padding: 40px 24px; }
+      .hero-btn { padding: 14px 32px; font-size: 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <div id="hearts-container"></div>
+  <div id="stars-container"></div>
+
+  <nav>
+    <div class="nav-logo">💗</div>
+    <ul class="nav-links">
+      <li><a href="#nosotros">Nosotros</a></li>
+      <li><a href="#cancion">Canción</a></li>
+      <li><a href="#distancia">Distancia</a></li>
+      <li><a href="#carta">Carta</a></li>
+      <li><a href="#sorpresa">✨</a></li>
+    </ul>
+  </nav>
+
+  <!-- HERO -->
+  <section class="hero">
+    <p class="hero-subtitle">Nuestro primer mes</p>
+    <h1 class="hero-title">1 Mes</h1>
+    <p class="hero-date">desde el <span>04 · 06 · 2026</span> hasta siempre</p>
+    <button class="hero-btn" onclick="portalTransition()">
+      Descubrir →
+    </button>
+  </section>
+
+  <!-- PHOTOS -->
+  <section id="nosotros" class="photo-section">
+    <p class="section-label">↘ Nosotros</p>
+    <h2 class="section-title">Nuestro <br>primer mes</h2>
+    <p class="section-desc">
+      La distancia no nos separa, nos enseña a amarnos con más fuerza.
+      Este mes tuvimos la dicha de vernos una vez, y ese día fue suficiente para recordarme que todo esto vale la pena.
+    </p>
+    <div class="photo-grid">
+      <div class="photo-card full">
+        <img src="img/foto1.jpeg" alt="Nosotros" loading="lazy">
+      </div>
+      <div class="photo-card">
+        <img src="img/foto2.jpeg" alt="Tú" loading="lazy">
+      </div>
+      <div class="photo-card">
+        <img src="img/foto3.jpeg" alt="Tú" loading="lazy">
+      </div>
+    </div>
+  </section>
+
+  <!-- SONG -->
+  <section id="cancion" class="song-section">
+    <div class="song-card">
+      <h2>🎵 Nuestra canción</h2>
+      <p class="sub">— la que siempre nos recuerda el uno al otro —</p>
+      <img src="img/codigo.jpeg" alt="Código de nuestra canción">
+      <p>Cada vez que la escucho, aunque estés lejos,<br>siento que estás aquí conmigo.</p>
+      <span class="note">💗 Nuestra canción</span>
+    </div>
+  </section>
+
+  <!-- DISTANCE -->
+  <section id="distancia" class="distance-section">
+    <div class="distance-card">
+      <div class="big-emoji">🌍❤️</div>
+      <h2>El amor no entiende de <br>kilómetros</h2>
+      <p>
+        No importa la distancia que nos separe. Este mes nos vimos una vez,
+        y ese solo día bastó para llenarme el corazón de felicidad.
+        Cada "buenos días" tuyo, cada llamada, cada mensaje, hace que los
+        kilómetros desaparezcan. Tener una relación a distancia no es fácil,
+        pero contigo todo vale la pena.
+        Porque no hay distancia que pueda apagar lo que sentimos.
+        <br><br>
+        <span style="color:#ff4d8d;">Te elijo hoy, mañana y siempre,<br>sin importar cuántos kilómetros haya de por medio.</span>
+      </p>
+    </div>
+  </section>
+
+  <!-- LETTER -->
+  <section id="carta" class="letter-section">
+    <div class="letter-card">
+      <h2>💌</h2>
+      <p class="sub">— para la niña más especial —</p>
+      <div id="typewriter">
+        <span id="typewriter-text"></span><span class="cursor"></span>
+      </div>
+    </div>
+  </section>
+
+  <!-- SURPRISE -->
+  <section id="sorpresa" class="surprise-section">
+    <button class="surprise-btn" onclick="launchSurprise()">
+      💗 ¡Apriétame, amor!
+    </button>
+  </section>
+
+  <footer>
+    Hecho con todo mi corazón para ti · 04 · 07 · 2026
+  </footer>
+
+  <script>
+    // === FLOATING HEARTS ===
+    function createHearts() {
+      const container = document.getElementById('hearts-container');
+      const hearts = ['♥', '♡', '❤', '💕', '💗'];
+      for (let i = 0; i < 20; i++) {
+        const el = document.createElement('div');
+        el.className = 'heart';
+        el.textContent = hearts[Math.floor(Math.random() * hearts.length)];
+        el.style.left = Math.random() * 100 + '%';
+        el.style.fontSize = (12 + Math.random() * 24) + 'px';
+        el.style.animationDuration = (12 + Math.random() * 18) + 's';
+        el.style.animationDelay = (Math.random() * 20) + 's';
+        el.style.opacity = 0.2 + Math.random() * 0.4;
+        container.appendChild(el);
+      }
+    }
+    createHearts();
+
+    // === STARS ===
+    function createStars() {
+      const container = document.getElementById('stars-container');
+      for (let i = 0; i < 120; i++) {
+        const el = document.createElement('div');
+        el.className = 'star';
+        el.style.left = Math.random() * 100 + '%';
+        el.style.top = Math.random() * 100 + '%';
+        el.style.width = (1 + Math.random() * 2) + 'px';
+        el.style.height = el.style.width;
+        el.style.animationDuration = (2 + Math.random() * 4) + 's';
+        el.style.animationDelay = (Math.random() * 5) + 's';
+        container.appendChild(el);
+      }
+    }
+    createStars();
+
+    // === TYPEWRITER ===
+    const letterText = `Hoy cumples 30 días conmigo. Treinta días desde aquel "sí" que cambió mi mundo. Y aunque la distancia nos separe físicamente, cada día siento que estás más cerca de mi corazón.
+
+Sabía que te extrañaría, pero no imaginaba que tanto. Aunque este mes tuvimos la suerte de vernos una vez, ese día se sintió tan corto y a la vez tan eterno. Ese abrazo, esa mirada, me confirmaron que el amor de verdad no entiende de kilómetros. Basta con una llamada, un mensaje inesperado, un "te quiero" antes de dormir para sentirte cerca.
+
+Contigo he aprendido a valorar los pequeños detalles. Cada foto que me envías, cada nota de voz, cada vez que dices mi nombre. Todo eso es lo que llena los kilómetros que nos separan.
+
+Gracias por esperarme, por entenderme, por elegirme a pesar de la distancia. Gracias por no rendirte cuando es difícil. Porque tener una relación a distancia no es fácil, pero contigo todo es más sencillo.
+
+Este es solo nuestro primer mes. Y aunque estemos lejos, quiero que sepas que no hay kilómetro que me haga dudar de lo nuestro. Te espero, te sueño y te amo. Y aunque ya nos tuvimos una vez, cada día de distancia me hace valorar más ese momento y anhelar el próximo.
+
+Te quiero. Y no pienso soltarte, sin importar la distancia.
+
+04 · 07 · 2026 💗`;
+
+    let index = 0;
+    const textEl = document.getElementById('typewriter-text');
+
+    function type() {
+      if (index < letterText.length) {
+        const chunk = letterText.charAt(index);
+        textEl.textContent += chunk;
+        index++;
+        const delay = chunk === '\n' ? 300 : chunk === '.' || chunk === '—' ? 120 : 20 + Math.random() * 30;
+        setTimeout(type, delay);
+      }
+    }
+
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting && index === 0) {
+          setTimeout(type, 600);
+          observer.disconnect();
+        }
+      });
+    }, { threshold: 0.3 });
+    observer.observe(document.getElementById('typewriter'));
+
+    // === DESCUBRIR TRANSITION ===
+    function portalTransition() {
+      const btn = document.querySelector('.hero-btn');
+      const rect = btn.getBoundingClientRect();
+      const cx = rect.left + rect.width / 2;
+      const cy = rect.top + rect.height / 2;
+
+      // Gentle heart trail from button
+      const emojis = ['♥', '❤', '💕', '💗', '✨'];
+      for (let wave = 0; wave < 3; wave++) {
+        setTimeout(() => {
+          for (let i = 0; i < 12; i++) {
+            const p = document.createElement('div');
+            p.textContent = emojis[Math.floor(Math.random() * emojis.length)];
+            const angle = -Math.PI / 2 + (Math.random() - 0.5) * 1.2;
+            const dist = 80 + Math.random() * 140;
+            p.style.cssText = `
+              position: fixed; left: ${cx}px; top: ${cy}px;
+              font-size: ${10 + Math.random() * 18}px;
+              color: ${['#ff4d8d','#ff9a76','#ffd56b','#fb7185'][Math.floor(Math.random() * 4)]};
+              pointer-events: none; z-index: 99999;
+              transition: all ${1 + Math.random() * 0.8}s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+              opacity: 1;
+            `;
+            document.body.appendChild(p);
+            requestAnimationFrame(() => {
+              p.style.transform = `translate(${Math.cos(angle) * dist}px, ${Math.sin(angle) * dist}px)`;
+              p.style.opacity = '0';
+            });
+            setTimeout(() => p.remove(), 2500);
+          }
+        }, wave * 200);
+      }
+
+      // Smooth scroll after a moment
+      setTimeout(() => {
+        document.getElementById('nosotros').scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }, 300);
+
+      // Reveal photos after scroll settles
+      setTimeout(() => {
+        const cards = document.querySelectorAll('.photo-card');
+        cards.forEach((card, i) => {
+          card.classList.add('reveal');
+          setTimeout(() => {
+            card.classList.add('visible');
+          }, i * 200);
+        });
+      }, 900);
+    }
+
+    // === PHOTO REVEAL ON SCROLL ===
+    function setupPhotoReveal() {
+      const cards = document.querySelectorAll('.photo-card');
+      const observer = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          if (entry.isIntersecting) {
+            const card = entry.target;
+            card.classList.add('reveal');
+            setTimeout(() => card.classList.add('visible'), 100);
+            observer.unobserve(card);
+          }
+        });
+      }, { threshold: 0.15 });
+
+      cards.forEach(card => observer.observe(card));
+    }
+    setupPhotoReveal();
+
+    // === SURPRISE SPECTACULAR ===
+    function launchSurprise() {
+      if (window._surpriseActive) return;
+      window._surpriseActive = true;
+
+      const overlay = document.createElement('div');
+      overlay.style.cssText = `
+        position: fixed; inset: 0; z-index: 9998;
+        background: rgba(10,10,15,0.6);
+        opacity: 0;
+        transition: opacity 0.5s;
+        pointer-events: none;
+      `;
+      document.body.appendChild(overlay);
+      requestAnimationFrame(() => overlay.style.opacity = '1');
+
+      const bigHeart = document.createElement('div');
+      bigHeart.textContent = '💚';
+      bigHeart.style.cssText = `
+        position: fixed; top: 50%; left: 50%;
+        transform: translate(-50%,-50%) scale(0) rotate(-30deg);
+        font-size: 140px; z-index: 10000;
+        pointer-events: none;
+        transition: all 0.8s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        opacity: 0;
+        filter: drop-shadow(0 0 60px rgba(0,200,100,0.6));
+      `;
+      document.body.appendChild(bigHeart);
+
+      requestAnimationFrame(() => {
+        bigHeart.style.transform = 'translate(-50%,-50%) scale(1) rotate(0deg)';
+        bigHeart.style.opacity = '1';
+      });
+
+      const textEl = document.createElement('div');
+      textEl.textContent = 'Te amo mi gordita preciosa 💚';
+      textEl.style.cssText = `
+        position: fixed; top: 50%; left: 50%;
+        transform: translate(-50%,calc(-50% + 120px)) scale(0);
+        font-family: 'Playfair Display', serif;
+        font-size: clamp(28px, 6vw, 48px);
+        z-index: 10001;
+        pointer-events: none;
+        transition: all 0.6s cubic-bezier(0.68, -0.55, 0.27, 1.55);
+        opacity: 0;
+        color: #ffd56b;
+        text-shadow: 0 0 40px rgba(255,213,107,0.4);
+        letter-spacing: 4px;
+      `;
+      document.body.appendChild(textEl);
+
+      setTimeout(() => {
+        textEl.style.transform = 'translate(-50%,calc(-50% + 120px)) scale(1)';
+        textEl.style.opacity = '1';
+      }, 400);
+
+      setTimeout(() => {
+        overlay.style.opacity = '0';
+        setTimeout(() => { overlay.remove(); bigHeart.remove(); textEl.remove(); window._surpriseActive = false; }, 500);
+      }, 4000);
+    }
+  </script>
+</body>
+</html>
